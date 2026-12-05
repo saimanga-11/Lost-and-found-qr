@@ -31,6 +31,10 @@ process.on('SIGINT', () => shutdown('SIGINT'));
 process.on('SIGTERM', () => shutdown('SIGTERM'));
 
 async function startServer() {
+  if (!process.env.JWT_SECRET?.trim()) {
+    throw new Error('JWT_SECRET is required');
+  }
+
   await connectToDatabase();
   httpServer = app.listen(port, () => {
     console.log(`Server listening on port ${port}`);
