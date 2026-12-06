@@ -38,7 +38,8 @@ body {
 
 .wordmark {
   display: inline-flex;
-  align-items: baseline;
+  align-items: center;
+  min-height: 44px;
   gap: 7px;
   color: var(--ink);
   font-family: Georgia, 'Times New Roman', serif;
@@ -188,7 +189,7 @@ body {
 }
 
 .quiet-button {
-  min-height: 40px;
+  min-height: 44px;
   padding: 0 15px;
   border: 1px solid var(--line);
   color: var(--ink);
@@ -233,7 +234,7 @@ body {
 .status-recovered { color: #315e89; background: #e3eef9; }
 .item-meta { margin: 9px 0 20px; color: var(--muted); font-size: 13px; text-transform: capitalize; }
 .status-label { display: block; margin-bottom: 6px; font-size: 13px; font-weight: 600; }
-.item-card select { width: 100%; min-height: 42px; padding: 8px; border: 1px solid #becdc3; border-radius: 5px; color: var(--ink); background: #fff; }
+.item-card select { width: 100%; min-height: 44px; padding: 8px; border: 1px solid #becdc3; border-radius: 5px; color: var(--ink); background: #fff; }
 .card-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
 .quiet-button:disabled, .item-card select:disabled { cursor: wait; opacity: 0.6; }
 .delete-button { color: var(--error); }
@@ -244,7 +245,7 @@ body {
 .label-page { width: min(100%, 560px); margin: 0 auto; padding: 40px 20px; }
 .label-heading h1 { margin: 30px 0 0; font-family: Georgia, 'Times New Roman', serif; font-size: 34px; font-weight: 500; }
 .label-card { width: min(100%, 360px); margin: 28px auto 0; padding: 24px; border: 1px solid var(--line); border-radius: 8px; background: #fff; box-shadow: var(--shadow); text-align: center; }
-.label-qr { display: block; width: 100%; max-width: 260px; min-width: 220px; height: auto; margin: 0 auto; }
+.label-qr { display: block; width: 100%; max-width: 260px; height: auto; margin: 0 auto; }
 .label-card h2 { margin: 18px 0 8px; font-family: Georgia, 'Times New Roman', serif; overflow-wrap: anywhere; }
 .label-card p { margin: 8px 0; line-height: 1.4; }
 .label-card .label-url { color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
@@ -300,6 +301,37 @@ body {
 .inbox-error, .inbox-notice { margin-top: 18px; }
 .load-more { margin-top: 24px; min-height: 46px; }
 
+/* Shared small-screen and state styling. */
+.auth-panel, .scan-panel, .dashboard-content, .label-page, .item-card, .report-card { min-width: 0; }
+.dashboard-heading > div, .item-card-heading > *, .report-heading > *, .scan-item-heading > * { min-width: 0; }
+.app-header { gap: 8px 12px; }
+.header-account { min-width: 0; max-width: 100%; flex-wrap: wrap; }
+.header-account span { min-width: 0; overflow-wrap: anywhere; }
+.auth-form input, .auth-form select, .auth-form textarea, .item-card select { min-width: 0; max-width: 100%; font-size: 16px; }
+.auth-form :is(input, select, textarea):focus-visible,
+.item-card select:focus-visible,
+.primary-button:focus-visible,
+.quiet-button:focus-visible,
+.auth-switch a:focus-visible,
+:is(a, button, input, select, textarea):focus-visible { outline: 3px solid #17684d; outline-offset: 3px; }
+.auth-form input[type='file'] { overflow: hidden; }
+.card-actions, .label-actions { gap: 12px; }
+.card-actions > *, .label-actions > * { max-width: 100%; min-height: 44px; }
+.back-link, .auth-switch a, .item-unread, .report-link { display: inline-flex; align-items: center; min-height: 44px; }
+.back-link { justify-content: center; }
+.form-error { padding: 10px 12px; border-left: 3px solid var(--error); border-radius: 3px; background: #fff0ed; overflow-wrap: anywhere; }
+.form-intro[aria-live], .empty-state { padding: 16px; border: 1px solid var(--line); border-radius: 5px; background: var(--surface); color: #465b50; }
+.screen-state { color: #465b50; }
+.not-found .eyebrow { margin-top: 0; }
+.not-found .primary-button { margin-top: 24px; }
+
+@media (max-width: 519px) {
+  .app-header { align-items: flex-start; }
+  .header-account { width: 100%; justify-content: space-between; }
+  .header-nav { gap: 16px; }
+  .report-contact { flex-wrap: wrap; }
+}
+
 @media (min-width: 520px) {
   .auth-panel {
     padding: 40px;
@@ -327,7 +359,7 @@ body {
 }
 
 @media print {
-  body:has(.label-card) { min-width: 0; background: #fff; color: #000; }
+  body { min-width: 0; background: #fff; color: #000; }
   .app-header { display: none; }
   .label-page { width: auto; margin: 0; padding: 0; }
   .label-heading, .label-actions { display: none; }

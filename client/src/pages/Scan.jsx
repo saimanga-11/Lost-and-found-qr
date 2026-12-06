@@ -109,7 +109,7 @@ function ScanContent({ tagId }) {
                 <textarea id="finder-message" rows={5} maxLength={1000} value={message} onChange={(event) => setMessage(event.target.value)} required aria-describedby="message-count" />
                 <p id="message-count" className="field-hint">{message.length} / 1000 characters</p>
                 <label htmlFor="finder-contact">Contact (optional)</label>
-                <input id="finder-contact" maxLength={100} value={contact} onChange={(event) => setContact(event.target.value)} aria-describedby="contact-hint" />
+                <input id="finder-contact" type="text" autoComplete="off" maxLength={100} value={contact} onChange={(event) => setContact(event.target.value)} aria-describedby="contact-hint" />
                 <p id="contact-hint" className="field-hint">Optional. The owner will see this. Only share what you're comfortable with.</p>
                 <p className="field-hint location-hint">You can optionally share an approximate location with the owner.</p>
                 {location ? <div className="location-state"><p>Approximate location added.</p><button className="quiet-button" type="button" onClick={() => setLocation(null)}>Remove location</button></div>

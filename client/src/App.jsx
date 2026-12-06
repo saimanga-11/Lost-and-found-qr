@@ -1,4 +1,5 @@
-import { BrowserRouter, Navigate, Outlet, Route, Routes } from 'react-router-dom';
+import { useEffect } from 'react';
+import { BrowserRouter, Link, matchPath, Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext.jsx';
 import { useAuth } from './context/useAuth.js';
 import Dashboard from './pages/Dashboard.jsx';
@@ -13,6 +14,24 @@ import ProtectedRoute from './components/ProtectedRoute.jsx';
 import AppHeader from './components/AppHeader.jsx';
 import './App.css';
 
+function PageTitle() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    const routes = [
+      ['/', 'Dashboard'], ['/login', 'Sign in'], ['/register', 'Create account'],
+      ['/items/new', 'Add item'], ['/items/:id/edit', 'Edit item'],
+      ['/items/:id/label', 'QR label'], ['/inbox', 'Inbox'], ['/t/:tagId', 'Found an item'],
+    ];
+    const title = routes.find(([path]) => matchPath({ path, end: true }, pathname))?.[1] || 'Page not found';
+    document.title = `${title} | Lost & Found QR`;
+  }, [pathname]);
+  return null;
+}
+
+function NotFound() {
+  return <main className="auth-page"><section className="auth-panel not-found"><p className="eyebrow">PAGE NOT FOUND</p><h1>We couldn't find that page</h1><p className="form-intro">The link may be incorrect or the page may have moved.</p><Link className="primary-button button-link" to="/">Back to dashboard</Link></section></main>;
+}
+
 function GuestRoute({ children }) {
   const { user, loading } = useAuth();
 
@@ -26,6 +45,7 @@ function GuestRoute({ children }) {
 function App() {
   return (
     <BrowserRouter>
+      <PageTitle />
       <Routes>
         <Route path="/t/:tagId" element={<Scan />} />
         <Route element={<AuthProvider><Outlet /></AuthProvider>}>
@@ -38,8 +58,8 @@ function App() {
             <Route path="/items/:id/label" element={<ItemLabel />} />
             <Route path="/inbox" element={<Inbox />} />
           </Route>
-          <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>
   );

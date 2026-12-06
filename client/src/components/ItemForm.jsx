@@ -47,7 +47,7 @@ export default function ItemForm({ item, onSubmit, submitting, serverError }) {
     <form className="auth-form item-form" onSubmit={handleSubmit} noValidate>
       <p className="field-hint">Finders who scan your QR can see the name, type, status, photo, and reward note. The description stays private.</p>
       <label htmlFor="item-name">Name</label>
-      <input id="item-name" maxLength={100} value={name} onChange={(event) => setName(event.target.value)} required />
+      <input id="item-name" type="text" autoComplete="off" maxLength={100} value={name} onChange={(event) => setName(event.target.value)} required />
       <label htmlFor="item-type">Type</label>
       <select id="item-type" value={type} onChange={(event) => setType(event.target.value)} required>
         <option value="">Choose a type</option>
