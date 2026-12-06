@@ -32,7 +32,6 @@ export default function ItemLabel() {
   return (
     <main className="label-page">
       <div className="label-heading">
-        <Link className="wordmark" to="/">Lost &amp; Found <span>QR</span></Link>
         <h1>QR label</h1>
         <p className="form-intro">Print a label or download the QR code for your item.</p>
       </div>

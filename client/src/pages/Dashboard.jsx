@@ -1,12 +1,11 @@
 import { useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { API_BASE_URL } from '../api/client.js';
 import { deleteItem, listItems, updateItem } from '../api/items.js';
 import { useAuth } from '../context/useAuth.js';
 
 export default function Dashboard() {
-  const { user, logout } = useAuth();
-  const navigate = useNavigate();
+  const { user } = useAuth();
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -25,11 +24,6 @@ export default function Dashboard() {
     return () => { active = false; };
   }, []);
 
-  function handleLogout() {
-    logout();
-    navigate('/login', { replace: true });
-  }
-
   async function changeStatus(item, status) {
     if (busyId) return;
     setBusyId(item._id);
@@ -38,7 +32,7 @@ export default function Dashboard() {
     body.append('status', status);
     try {
       const result = await updateItem(item._id, body);
-      setItems((current) => current.map((entry) => entry._id === item._id ? result.item : entry));
+      setItems((current) => current.map((entry) => entry._id === item._id ? { ...entry, ...result.item } : entry));
     } catch (requestError) {
       setError(requestError.message);
     } finally {
@@ -52,6 +46,7 @@ export default function Dashboard() {
     setError('');
     try {
       await deleteItem(id);
+      window.dispatchEvent(new Event('reports:changed'));
       setItems((current) => current.filter((item) => item._id !== id));
       setConfirmId(null);
     } catch (requestError) {
@@ -63,10 +58,6 @@ export default function Dashboard() {
 
   return (
     <main className="dashboard-page">
-      <header className="dashboard-header">
-        <Link className="wordmark" to="/">Lost &amp; Found <span>QR</span></Link>
-        <button className="quiet-button" onClick={handleLogout} type="button">Log out</button>
-      </header>
       <section className="dashboard-content">
         <div className="dashboard-heading">
           <div>
@@ -87,6 +78,7 @@ export default function Dashboard() {
                 <div className="item-card-body">
                   <div className="item-card-heading"><h2>{item.name}</h2><span className={`status-badge status-${item.status}`}>{item.status}</span></div>
                   <p className="item-meta">{item.type} · Added {new Date(item.createdAt).toLocaleDateString()}</p>
+                  {item.newReportCount > 0 && <Link className="item-unread" to="/inbox?status=new">{item.newReportCount} new {item.newReportCount === 1 ? 'report' : 'reports'}</Link>}
                   <label className="status-label" htmlFor={`status-${item._id}`}>Status</label>
                   <select id={`status-${item._id}`} value={item.status} disabled={Boolean(busyId)} onChange={(event) => changeStatus(item, event.target.value)}>
                     <option value="active">Active</option><option value="lost">Lost</option><option value="recovered">Recovered</option>

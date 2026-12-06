@@ -49,7 +49,6 @@ export default function EditItem() {
   return (
     <main className="auth-page">
       <section className="auth-panel item-panel">
-        <Link className="wordmark" to="/">Lost &amp; Found <span>QR</span></Link>
         <p className="eyebrow">YOUR ITEMS</p>
         <h1>Edit item</h1>
         {loading && <p className="form-intro" aria-live="polite">Loading item...</p>}
