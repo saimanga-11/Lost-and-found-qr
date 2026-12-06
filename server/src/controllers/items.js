@@ -1,5 +1,6 @@
 import mongoose from 'mongoose';
 import Item from '../models/Item.js';
+import FoundReport from '../models/FoundReport.js';
 import { deletePhoto, photoUrl } from '../utils/photoStorage.js';
 import { generateQr } from '../utils/qr.js';
 
@@ -25,7 +26,12 @@ export async function createItem(request, response) {
 
 export async function listItems(request, response) {
   const items = await Item.find({ ownerId: request.user.id }).sort({ createdAt: -1 });
-  return response.json({ items });
+  const counts = await FoundReport.aggregate([
+    { $match: { itemId: { $in: items.map((item) => item._id) }, status: 'new' } },
+    { $group: { _id: '$itemId', count: { $sum: 1 } } },
+  ]);
+  const countsByItem = new Map(counts.map((entry) => [entry._id.toString(), entry.count]));
+  return response.json({ items: items.map((item) => ({ ...item.toObject(), newReportCount: countsByItem.get(item.id) || 0 })) });
 }
 
 export function getItem(request, response) {
@@ -62,6 +68,7 @@ export async function updateItem(request, response) {
 export async function deleteItem(request, response) {
   const item = await Item.findOneAndDelete({ _id: request.params.id, ownerId: request.user.id });
   if (!item) return response.status(404).json({ message: 'Item not found' });
+  await FoundReport.deleteMany({ itemId: item._id });
   await deletePhoto(item.photoUrl);
   return response.json({ message: 'Item deleted' });
 }
