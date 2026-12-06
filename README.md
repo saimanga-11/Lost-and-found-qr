@@ -217,7 +217,8 @@ Authenticated routes require an `Authorization: Bearer <token>` header.
 
 ## Screenshots
 
-Add screenshots here.
+<img width="717" height="574" alt="image" src="https://github.com/user-attachments/assets/2bfcf42b-b2a0-4dbc-8efb-f0490841ef03" />
+
 
 ## Future improvements
 
