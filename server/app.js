@@ -4,6 +4,7 @@ import helmet from 'helmet';
 import authRouter from './src/routes/auth.js';
 import healthRouter from './src/routes/health.js';
 import itemsRouter from './src/routes/items.js';
+import publicRouter from './src/routes/public.js';
 import { uploadsDir } from './src/utils/photoStorage.js';
 
 const app = express();
@@ -18,5 +19,6 @@ app.use(express.json({ limit: '10kb' }));
 app.use('/api', healthRouter);
 app.use('/api/auth', authRouter);
 app.use('/api/items', itemsRouter);
+app.use('/api/public', publicRouter);
 
 export default app;
