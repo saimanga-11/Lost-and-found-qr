@@ -33,8 +33,8 @@ export function clearStoredToken() {
 }
 
 export async function apiRequest(path, options = {}) {
-  const { token: requestedToken, headers, ...requestOptions } = options;
-  const token = requestedToken === undefined ? getStoredToken() : requestedToken;
+  const { token: requestedToken, headers, public: isPublic = false, ...requestOptions } = options;
+  const token = isPublic ? null : requestedToken === undefined ? getStoredToken() : requestedToken;
   const requestHeaders = new Headers(headers);
 
   if (requestOptions.body instanceof FormData) {
@@ -42,7 +42,9 @@ export async function apiRequest(path, options = {}) {
   } else if (requestOptions.body && !requestHeaders.has('Content-Type')) {
     requestHeaders.set('Content-Type', 'application/json');
   }
-  if (token) {
+  if (isPublic) {
+    requestHeaders.delete('Authorization');
+  } else if (token) {
     requestHeaders.set('Authorization', `Bearer ${token}`);
   }
 
@@ -59,7 +61,7 @@ export async function apiRequest(path, options = {}) {
   }
 
   if (!response.ok) {
-    if (response.status === 401) {
+    if (response.status === 401 && !isPublic) {
       clearStoredToken();
       window.dispatchEvent(new Event('auth:unauthorized'));
     }

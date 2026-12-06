@@ -1,10 +1,11 @@
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Navigate, Outlet, Route, Routes } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext.jsx';
 import { useAuth } from './context/useAuth.js';
 import Dashboard from './pages/Dashboard.jsx';
 import AddItem from './pages/AddItem.jsx';
 import EditItem from './pages/EditItem.jsx';
 import ItemLabel from './pages/ItemLabel.jsx';
+import Scan from './pages/Scan.jsx';
 import Login from './pages/Login.jsx';
 import Register from './pages/Register.jsx';
 import ProtectedRoute from './components/ProtectedRoute.jsx';
@@ -23,8 +24,9 @@ function GuestRoute({ children }) {
 function App() {
   return (
     <BrowserRouter>
-      <AuthProvider>
-        <Routes>
+      <Routes>
+        <Route path="/t/:tagId" element={<Scan />} />
+        <Route element={<AuthProvider><Outlet /></AuthProvider>}>
           <Route path="/login" element={<GuestRoute><Login /></GuestRoute>} />
           <Route path="/register" element={<GuestRoute><Register /></GuestRoute>} />
           <Route path="/" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
@@ -32,8 +34,8 @@ function App() {
           <Route path="/items/:id/edit" element={<ProtectedRoute><EditItem /></ProtectedRoute>} />
           <Route path="/items/:id/label" element={<ProtectedRoute><ItemLabel /></ProtectedRoute>} />
           <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
-      </AuthProvider>
+        </Route>
+      </Routes>
     </BrowserRouter>
   );
 }
