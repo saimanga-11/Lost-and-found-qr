@@ -94,6 +94,7 @@ export default function Dashboard() {
                   {busyId === item._id && <p className="field-hint" aria-live="polite">Saving...</p>}
                   <div className="card-actions">
                     <Link className="quiet-button button-link" to={`/items/${item._id}/edit`}>Edit</Link>
+                    <Link className="quiet-button button-link" to={`/items/${item._id}/label`}>QR label</Link>
                     <button className="quiet-button delete-button" type="button" disabled={Boolean(busyId)} onClick={() => setConfirmId(item._id)}>Delete</button>
                   </div>
                   {confirmId === item._id && <div className="delete-confirm"><p>Delete this item?</p><div className="card-actions"><button className="quiet-button delete-button" type="button" disabled={Boolean(busyId)} onClick={() => handleDelete(item._id)}>Yes, delete</button><button className="quiet-button" type="button" disabled={Boolean(busyId)} onClick={() => setConfirmId(null)}>Cancel</button></div></div>}

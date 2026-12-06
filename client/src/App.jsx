@@ -4,6 +4,7 @@ import { useAuth } from './context/useAuth.js';
 import Dashboard from './pages/Dashboard.jsx';
 import AddItem from './pages/AddItem.jsx';
 import EditItem from './pages/EditItem.jsx';
+import ItemLabel from './pages/ItemLabel.jsx';
 import Login from './pages/Login.jsx';
 import Register from './pages/Register.jsx';
 import ProtectedRoute from './components/ProtectedRoute.jsx';
@@ -29,6 +30,7 @@ function App() {
           <Route path="/" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
           <Route path="/items/new" element={<ProtectedRoute><AddItem /></ProtectedRoute>} />
           <Route path="/items/:id/edit" element={<ProtectedRoute><EditItem /></ProtectedRoute>} />
+          <Route path="/items/:id/label" element={<ProtectedRoute><ItemLabel /></ProtectedRoute>} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </AuthProvider>
