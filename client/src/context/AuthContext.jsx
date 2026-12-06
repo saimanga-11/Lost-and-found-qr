@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import {
   apiRequest,
   clearStoredToken,
@@ -8,8 +9,18 @@ import {
 import { AuthContext } from './authContext.js';
 
 export function AuthProvider({ children }) {
+  const navigate = useNavigate();
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    function handleUnauthorized() {
+      setUser(null);
+      navigate('/login', { replace: true });
+    }
+    window.addEventListener('auth:unauthorized', handleUnauthorized);
+    return () => window.removeEventListener('auth:unauthorized', handleUnauthorized);
+  }, [navigate]);
 
   useEffect(() => {
     let active = true;

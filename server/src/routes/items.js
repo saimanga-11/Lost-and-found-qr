@@ -1,6 +1,6 @@
 import express from 'express';
 import { z } from 'zod';
-import { createItem, deleteItem, findItem, getItem, listItems, updateItem } from '../controllers/items.js';
+import { createItem, deleteItem, findItem, getItem, getItemQr, listItems, updateItem } from '../controllers/items.js';
 import { requireAuth } from '../middleware/auth.js';
 import { uploadPhoto } from '../middleware/upload.js';
 import { deletePhoto, photoUrl } from '../utils/photoStorage.js';
@@ -34,6 +34,7 @@ const router = express.Router();
 router.use(requireAuth);
 router.post('/', uploadPhoto, validateItem(createSchema), createItem);
 router.get('/', listItems);
+router.get('/:id/qr', findItem, getItemQr);
 router.get('/:id', findItem, getItem);
 router.patch('/:id', findItem, uploadPhoto, validateItem(updateSchema), updateItem);
 router.delete('/:id', findItem, deleteItem);

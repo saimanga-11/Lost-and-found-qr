@@ -1,6 +1,7 @@
 import mongoose from 'mongoose';
 import Item from '../models/Item.js';
 import { deletePhoto, photoUrl } from '../utils/photoStorage.js';
+import { generateQr } from '../utils/qr.js';
 
 export async function findItem(request, response, next) {
   if (!mongoose.isValidObjectId(request.params.id)) {
@@ -29,6 +30,11 @@ export async function listItems(request, response) {
 
 export function getItem(request, response) {
   return response.json({ item: request.item });
+}
+
+export async function getItemQr(request, response) {
+  const { url, dataUrl } = await generateQr(request.item.tagId);
+  return response.json({ url, qr: dataUrl });
 }
 
 export async function updateItem(request, response) {

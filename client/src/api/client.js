@@ -1,5 +1,5 @@
 const TOKEN_KEY = 'lost-and-found-token';
-const API_BASE_URL = (import.meta.env.VITE_API_URL || 'http://localhost:5000')
+export const API_BASE_URL = (import.meta.env.VITE_API_URL || 'http://localhost:5000')
   .replace(/\/+$/, '');
 
 let memoryToken = null;
@@ -37,7 +37,9 @@ export async function apiRequest(path, options = {}) {
   const token = requestedToken === undefined ? getStoredToken() : requestedToken;
   const requestHeaders = new Headers(headers);
 
-  if (requestOptions.body && !requestHeaders.has('Content-Type')) {
+  if (requestOptions.body instanceof FormData) {
+    requestHeaders.delete('Content-Type');
+  } else if (requestOptions.body && !requestHeaders.has('Content-Type')) {
     requestHeaders.set('Content-Type', 'application/json');
   }
   if (token) {
@@ -57,6 +59,10 @@ export async function apiRequest(path, options = {}) {
   }
 
   if (!response.ok) {
+    if (response.status === 401) {
+      clearStoredToken();
+      window.dispatchEvent(new Event('auth:unauthorized'));
+    }
     const error = new Error(data?.message || 'Request failed');
     error.status = response.status;
     throw error;

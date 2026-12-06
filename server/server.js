@@ -35,6 +35,18 @@ async function startServer() {
     throw new Error('JWT_SECRET is required');
   }
 
+  const publicAppUrl = (process.env.PUBLIC_APP_URL ?? 'http://localhost:5173').trim();
+  let parsedUrl;
+  try {
+    parsedUrl = new URL(publicAppUrl);
+  } catch {
+    throw new Error('PUBLIC_APP_URL must be a valid http(s) URL');
+  }
+  if (!['http:', 'https:'].includes(parsedUrl.protocol) || parsedUrl.search || parsedUrl.hash) {
+    throw new Error('PUBLIC_APP_URL must be a valid http(s) URL without a query or fragment');
+  }
+  process.env.PUBLIC_APP_URL = parsedUrl.href.replace(/\/+$/, '');
+
   await connectToDatabase();
   httpServer = app.listen(port, () => {
     console.log(`Server listening on port ${port}`);
