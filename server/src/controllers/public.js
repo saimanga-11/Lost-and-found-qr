@@ -52,10 +52,6 @@ export async function createPublicReport(request, response) {
     if (pendingReports.get(key) === current) pendingReports.delete(key);
   }
 
-  try {
-    await notifyOwner(report, item);
-  } catch (error) {
-    console.error('Owner notification failed:', error.message);
-  }
+  void notifyOwner(report, item).catch(() => console.error('Owner notification failed'));
   return response.status(201).json({ ok: true });
 }
